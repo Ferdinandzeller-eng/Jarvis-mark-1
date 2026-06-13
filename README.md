@@ -23,29 +23,7 @@ Die Einstellungen lassen sich jederzeit über das **⚙ Zahnrad-Symbol** oben re
 - Texteingabe und Sprachsteuerung (Deutsch)
 - Text-to-Speech Antworten
 - Sprach-Anruf-Modus (kontinuierliches Zuhören)
-- Automatisches Auflegen bei Verabschiedung
 
-## Selbst bauen
-
-```bash
-# Dependencies installieren
-bun install
-
-# Im Dev-Modus starten
-bun run electron:dev
-
-# Installer bauen (lokal)
-bun run electron:build
-```
-
-### Installer automatisch via GitHub Actions
-
-Erstelle ein Git-Tag → GitHub baut automatisch Installer für Windows & macOS:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
 
 Der Installer erscheint dann unter **Releases** zum Download.
 
