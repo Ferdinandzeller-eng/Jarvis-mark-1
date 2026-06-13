@@ -25,7 +25,5 @@ Die Einstellungen lassen sich jederzeit über das **⚙ Zahnrad-Symbol** oben re
 - Sprach-Anruf-Modus (kontinuierliches Zuhören)
 
 
-Der Installer erscheint dann unter **Releases** zum Download.
+Den Installer findest du unter **Releases** zum Download.
 
-> Für den Icon müssen Dateien in `build-assets/` hinterlegt sein:
-> `icon.ico` (Windows), `icon.icns` (macOS), `icon.png` (Linux, min. 512×512)
