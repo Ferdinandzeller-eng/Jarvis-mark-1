@@ -1,0 +1,111 @@
+name: Build Installer
+
+on:
+  # Manuell über GitHub UI auslösen (Actions → Run workflow)
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (z.B. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+  # Automatisch bei Git-Tag v*
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Code herunterladen
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dependencies installieren
+        run: npm install
+
+      - name: App bauen (Renderer)
+        run: npx vite build --config vite.electron.config.ts
+
+      - name: Windows Installer bauen
+        run: npx electron-builder --win --publish never
+
+      - name: Installer hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-Windows-Installer
+          path: dist-desktop/*.exe
+          retention-days: 30
+
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Code herunterladen
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Dependencies installieren
+        run: npm install
+
+      - name: App bauen (Renderer)
+        run: npx vite build --config vite.electron.config.ts
+
+      - name: macOS Installer bauen
+        run: npx electron-builder --mac --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Installer hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-macOS-Installer
+          path: dist-desktop/*.dmg
+          retention-days: 30
+
+  release:
+    needs: [build-windows, build-mac]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Windows Installer herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: JARVIS-Windows-Installer
+          path: installers
+
+      - name: macOS Installer herunterladen
+        uses: actions/download-artifact@v4
+        with:
+          name: JARVIS-macOS-Installer
+          path: installers
+
+      - name: GitHub Release erstellen
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "JARVIS ${{ github.ref_name }}"
+          body: |
+            ## JARVIS ${{ github.ref_name }}
+
+            ### Download
+            - **Windows**: `JARVIS Setup *.exe` → herunterladen & doppelklicken
+            - **macOS**: `JARVIS *.dmg` → öffnen & in Programme ziehen
+
+            ### Beim ersten Start
+            1. Name eingeben
+            2. n8n Webhook-URL eingeben
+            3. Fertig
+          files: installers/*
+          draft: false
+          prerelease: false
