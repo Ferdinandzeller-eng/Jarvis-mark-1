@@ -102,10 +102,23 @@ jobs:
             - **Windows**: `JARVIS Setup *.exe` → herunterladen & doppelklicken
             - **macOS**: `JARVIS *.dmg` → öffnen & in Programme ziehen
 
+            ### Neu in v2
+            - 🖱️ **PC-Steuerung** — n8n kann Maus & Tastatur steuern (`actions` im Response)
+            - 💬 **Gesprächsverlauf** — alle Chats werden gespeichert (Sidebar links)
+            - 🎙️ **Stimmen-Auswahl** — beliebige Systemstimme für TTS wählbar
+            - ⚡ **Verbessertes UI** — Zeitstempel, Action-Badges, neues Layout
+
             ### Beim ersten Start
             1. Name eingeben
             2. n8n Webhook-URL eingeben
             3. Fertig
+
+            ### PC-Steuerung (n8n Actions)
+            n8n kann im Response `actions` zurückgeben:
+            ```json
+            { "reply": "Erledigt!", "actions": [{"type":"key","key":"{WIN}"},{"type":"sleep","ms":500},{"type":"type","text":"chrome"}] }
+            ```
+            Verfügbar: `move`, `click`, `rightclick`, `doubleclick`, `type`, `key`, `scroll`, `sleep`
           files: installers/*
           draft: false
           prerelease: false
