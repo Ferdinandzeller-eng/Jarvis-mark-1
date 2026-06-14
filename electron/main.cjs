@@ -159,6 +159,12 @@ function createWindow() {
 
   win.once("ready-to-show", () => { win.show(); win.focus(); });
 
+  // Mikrofon- und Kamerazugriff automatisch erlauben
+  win.webContents.session.setPermissionRequestHandler((_webContents, permission, callback) => {
+    const allowed = ["media", "microphone", "camera", "audioCapture"];
+    callback(allowed.includes(permission));
+  });
+
   if (isDev) {
     win.loadURL("http://localhost:5173");
   } else {
